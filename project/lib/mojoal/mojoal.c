@@ -4280,7 +4280,7 @@ static void source_set_offset(ALsource *src, ALenum param, ALfloat value)
             offset = ((int) value) * framesize;
             break;
         case AL_SEC_OFFSET:
-            offset = ((int) value) * freq * framesize;
+            offset = ((int) (value * (float) freq)) * framesize;
             break;
         case AL_BYTE_OFFSET:
             offset = (((int) value) / framesize) * framesize;
